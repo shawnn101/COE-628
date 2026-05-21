@@ -1,0 +1,19 @@
+package coe628.lab7;
+/** Maintains a count. */
+public class NotSync {
+    int count = 0;
+    /**
+     * Add value to count.
+     * @param value int to add to count
+     */
+    public void add(int value) {
+        this.count += value;
+        try {
+            Thread.sleep(10);
+        } catch (InterruptedException ex) {
+            System.err.println("Should not get here!" + ex);
+        }
+    }
+}
+
+// Output: Starting A Starting B count: 98
